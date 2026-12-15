@@ -1,6 +1,6 @@
 # Sales, Profitability & Logistics Performance Analysis
 
-End-to-end exploratory and statistical data analysis in Python using **Google Colab** evaluating **1,330 orders** (**6.59M units**) across **45 countries** from **January 2010 to July 2017**, covering revenue and profit dynamics, product margins, sales channels, regional performance, shipping lead times (`ship_days`), and seasonality.
+End-to-end exploratory and statistical data analysis in Python using **Google Colab** evaluating **1,330 orders** (**6.59M units**) across **45 countries** from **January 2010 to July 2017**, covering revenue and profit dynamics, product margins, sales channels, regional performance, shipping lead times, and seasonality.
 
 ---
 
