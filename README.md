@@ -12,7 +12,7 @@ Three datasets were cleaned and combined using Python. The analysis includes pro
 
 The project was completed in Python using Pandas, NumPy, Matplotlib, Seaborn, and SciPy.
 
-**[Open the notebook in Google Colab](#)**
+**https://colab.research.google.com/drive/1M0jQCwmuFIbjn-YSW7_-5QJAmSNMKmzy?usp=sharing**
 
 ## Questions Explored
 
