@@ -1,84 +1,265 @@
 # Global Product Sales: Exploratory Data Analysis
 
-This project is an exploratory data analysis of retail sales data from **January 2010 to July 2017**. The goal was to combine three data tables, fix data quality issues, check key business metrics across products and regions, test hypotheses about shipping speed, and give practical recommendations for the business.
-
-- **Tech Stack:** Python (`Pandas`, `NumPy`, `Matplotlib`, `Seaborn`, `SciPy`), Google Colab
 - **Notebook Language:** Ukrainian
 
----
+## About the Project
 
-## Summary & Key Metrics
+This project focuses on exploring sales data from an international company that operates through both online and offline sales channels. The dataset covers the period from January 2010 to July 2017.
 
-Over 7.5 years, the company earned more than **1.7B** in revenue with an average profit margin of almost **30%**. Most sales come from Europe, while Online and Offline channels bring almost the same amount of money.
+The main purpose of the project was to prepare the data for analysis, explore business performance, find sales and profit patterns, and identify areas that could be improved.
 
-| Metric | Value |
-| :--- | :--- |
-| **Total Orders** | 1,330 |
-| **Total Revenue** | 1,704.6M *(conventional units)* |
-| **Total Cost** | 1,202.7M |
-| **Total Profit** | 501.8M |
-| **Overall Profit Margin** | 29.4% |
-| **Total Units Sold** | 6.59M |
-| **Countries Covered** | 45 countries |
-| **Avg. Order-to-Ship Time** | 24.8 days |
+Three datasets were cleaned and combined using Python. The analysis includes product performance, geographic sales distribution, channel comparison, shipping times, and changes in business results over time.
 
----
+The project was completed in Python using Pandas, NumPy, Matplotlib, Seaborn, and SciPy.
 
-## Dataset & Data Preparation
+**[Open the notebook in Google Colab](#)**
 
-The analysis uses three connected tables (`1,330` orders in total):
-- **`events.csv`**: Order details, including order and ship dates, priority, sales channel, units sold, price, and cost.
-- **`products.csv`**: Product list with `12` categories (joined via `Product ID` → `products.id`).
-- **`countries.csv`**: List of `249` countries with their regions and sub-regions (joined via `Country Code` → `countries.alpha-3`).
+## Questions Explored
 
-### Data Cleaning
-Before doing any calculations or statistical tests, several data problems were fixed so that **all 1,330 orders** were saved without missing values:
-1. **Kept Orders with Missing Countries:** Saved `82` orders (`6.17%` of total) that had no country code by marking them as `Unknown`, because they represent about `103M` in revenue.
-2. **Fixed Namibia & Antarctica:** Restored Namibia’s country code (`"NA"`), which `pandas` mistakenly read as a missing value (`NaN`), and put Antarctica into the `Other` region.
-3. **Filled Missing Values & Removed Hidden Duplicates:** Filled `2` missing values in `Units Sold` using the median for each product category; removed extra spaces in `Order Priority` and unified letter case in `Sales Channel` to fix hidden duplicates.
-4. **Created New Columns:** Converted date text into `datetime` format and calculated `Revenue`, `Cost`, `Profit`, `Profit Margin`, `Shipping Days`, `Year`, `Month`, and `Weekday`.
+During the analysis, I focused on the following questions:
 
----
+- Which product categories bring the most revenue and profit?
+- Which products have the highest and lowest profit margins?
+- What countries and regions perform best?
+- Are there major differences between Online and Offline sales?
+- How many days pass between placing an order and shipping it?
+- Does shipping time have any connection with profit?
+- What changes can be seen in sales and profit over the years?
+- Are there any differences between weekdays or seasonal sales patterns?
+- What data issues should be considered when making business decisions?
 
-## Main Findings
+## Data Overview
 
-### 1. Product Performance & Profit
-- **Sales vs. Profit Leaders:** **Office Supplies** brings the highest revenue (~`402M`, or `24%` of total sales) and the most units sold (~`618K` units), but **Cosmetics** makes the most profit (`92.7M`), followed by **Office Supplies** (`78.0M`) and **Household** (`73.0M`).
-- **Big Differences in Margin:** **Clothes** has the highest margin at `67.2%`—almost 5 times higher than **Meat** (`13.6%`). At the same time, **Beverages** and **Fruits** sell in large quantities (~`600K` units each) but bring very little profit.
+The analysis is based on three CSV files:
 
-### 2. Geography
-- **Europe Leads:** Europe generates about `88%` of all orders and revenue, and around `449M` in profit. **Southern Europe** is the top sub-region (`166.7M` profit).
-- **Top Countries:** The most profitable countries are **Andorra** (`15.4M`), **Ukraine** (`14.8M`), and **Malta** (`14.6M`).
-- **Missing Country Data:** Orders marked as `Unknown` brought about `103M` in revenue, which shows how important it is to collect complete country data.
+| Dataset | Description |
+|---|---|
+| `events.csv` | 1,330 orders with dates, priority, sales channel, units sold, unit price, and unit cost |
+| `products.csv` | Information about 12 product categories |
+| `countries.csv` | Data on 249 countries, including regions and sub-regions |
 
-### 3. Online vs. Offline Channels
-- **Almost Equal Results:** Offline (`874M` revenue / `51%`, `254M` profit) and Online (`830M` revenue / `49%`, `248M` profit) perform almost equally well.
-- **Slightly Better Margin Online:** Online sales have a slightly higher profit margin than Offline (`29.9%` vs. `29.0%`).
+The datasets were connected using two keys:
 
-### 4. Shipping Time & Statistical Tests
-- **Differences by Product and Region:** On average, it takes `24.8 days` to ship an order—from `20.7 days` for **Personal Care** to `27.2 days` for **Cereal**. Differences between sub-regions are statistically significant (**ANOVA** $p = 0.0096$): **Eastern Europe** is the slowest (`27.0 days`), while **Northern Europe** is the fastest (`23.0 days`). By country, **Hungary** is the slowest (`32.6 days`) and **Croatia** is the fastest (`18.2 days`).
-- **Order Priority Doesn't Work:** `Order Priority` has no real effect on shipping time ($p = 0.25$)—urgent orders do not ship faster.
-- **No Connection to Profit:** The Pearson correlation between shipping time and profit is $r = 0.06$, meaning shipping speed does not affect how profitable an order is.
+- `Product ID` → `products.id`
+- `Country Code` → `countries.alpha-3`
 
-### 5. Trends Over Time & Seasonality
-- **Up-and-Down Trend:** Sales do not grow steadily every year. Profit reached its peak in **2012** (`87.9M`), then dropped in **2013** (mostly due to lower Cosmetics sales) and in **2016** (mostly due to Office Supplies).
-- **Growth in 2017:** The 2017 data ends on **July 23**. Compared to the same period in 2016, revenue grew by `19.6%` and profit increased by `13.6%`.
-- **Days of the Week & Seasons:** **Friday** has the highest total profit (`79.2M`) and **Thursday** the lowest (`64.3M`), but a chi-square test ($p = 0.31$) shows this is likely just random variation. There is no clear seasonal pattern overall, only small local peaks for **Fruits** (March, October) and **Meat** (November–December).
+The original dataset does not contain currency information, so all financial results are presented in conventional monetary units.
 
----
+## Data Preparation and Cleaning
+
+Before starting the analysis, I checked the datasets and fixed several data-quality problems.
+
+Main steps:
+
+- Checked all columns for missing values.
+- Kept 82 orders (6.17%) without a country code and labeled them as `Unknown`. These orders account for approximately 103M in revenue.
+- Replaced 2 missing values in `Units Sold` with the median for the corresponding product category.
+- Fixed the `NA` country code issue: Pandas had interpreted it as a missing value instead of Namibia's country code.
+- Assigned `Other` as the region for Antarctica because no region was available.
+- Converted `Order Date` and `Ship Date` into datetime format.
+- Standardized `Order Priority` and `Sales Channel` values by removing extra spaces and fixing inconsistent capitalization.
+- Created additional columns for revenue, cost, profit, profit margin, shipping days, year, month, and weekday.
+
+After all cleaning steps, the final dataset contained **1,330 orders with no missing values**.
+
+## Main Business Metrics
+
+The overall results provide a general picture of the company's performance.
+
+| Metric | Result |
+|---|---:|
+| Total orders | 1,330 |
+| Total revenue | 1,704.6M |
+| Total cost | 1,202.7M |
+| Total profit | 501.8M |
+| Overall profit margin | 29.4% |
+| Units sold | 6.59M |
+| Countries covered | 45 |
+| Average shipping time | 24.8 days |
+
+## Key Findings
+
+### 1. Product Category Performance
+
+Different product categories show very different results in terms of revenue, profit, and profitability.
+
+- **Office Supplies** generated the highest revenue at approximately 402M, representing 24% of total revenue. It also had the highest sales volume, with about 618K units sold.
+- **Cosmetics** was the most profitable category, generating 92.7M in profit.
+- Office Supplies and Household followed with 78.0M and 73.0M in profit.
+- **Clothes** had the highest profit margin at 67.2%.
+- Meat showed the lowest margin at 13.6%.
+- Office Supplies and Meat generated significant revenue but had relatively low margins.
+- Beverages and Fruits sold around 600K units each but contributed comparatively little profit.
+
+These results suggest that high sales volume does not always mean high profitability.
+
+### 2. Geographic Sales Performance
+
+Europe was the company's strongest market.
+
+- Europe accounted for approximately 88% of total revenue and 88% of all orders.
+- Total profit from Europe reached about 449M.
+- Southern Europe was the most profitable sub-region, generating 166.7M.
+- The top three countries by profit were:
+  1. Andorra — 15.4M
+  2. Ukraine — 14.8M
+  3. Malta — 14.6M
+
+Another important finding was the impact of incomplete geographic information. Orders with an unknown country generated approximately 103M in revenue.
+
+This makes accurate country data important for understanding the company's market performance.
+
+### 3. Online vs Offline Sales
+
+The two sales channels showed very similar results.
+
+| Metric | Offline | Online |
+|---|---:|---:|
+| Revenue | 874M | 830M |
+| Share of revenue | 51% | 49% |
+| Profit | 254M | 248M |
+| Profit margin | 29.0% | 29.9% |
+
+Offline sales generated slightly more revenue and profit. However, the Online channel had a higher profit margin.
+
+Overall, neither channel clearly dominates, and both contribute significantly to business results.
+
+### 4. Shipping Time Analysis
+
+On average, it took **24.8 days** from placing an order to shipping it.
+
+Shipping time varied across product categories:
+
+- Personal Care had the shortest average time — 20.7 days.
+- Cereal had the longest average time — 27.2 days.
+
+There were also differences between geographic sub-regions. ANOVA showed that these differences were statistically significant (p = 0.0096).
+
+- Eastern Europe had the longest shipping time — 27.0 days.
+- Northern Europe had the shortest — 23.0 days.
+
+At the country level:
+
+- Hungary had the longest average shipping time — 32.6 days.
+- Croatia had the shortest — 18.2 days.
+
+I also checked whether order priority affected shipping speed. The results showed no statistically significant difference (p = 0.25).
+
+This means that high-priority orders were not shipped noticeably faster.
+
+### 5. Relationship Between Shipping Time and Profit
+
+I used Pearson correlation to check whether shipping time was connected with order profitability.
+
+The correlation coefficient was **0.06**, which indicates almost no linear relationship between these variables.
+
+Based on this result, shipping time does not appear to be an important factor in explaining profit differences.
+
+### 6. Sales and Profit Over Time
+
+The company did not show consistent growth throughout the entire period.
+
+Some important changes were identified:
+
+- The highest annual profit was recorded in 2012 — 87.9M.
+- Profit decreased in 2013, mainly because of lower results in Cosmetics.
+- Another noticeable decline happened in 2016, mostly due to Office Supplies.
+- Data for 2017 is incomplete and covers only the period up to July 23.
+
+When comparing the same period in 2017 with 2016:
+
+- Revenue increased by 19.6%.
+- Profit increased by 13.6%.
+
+This indicates positive performance in the available part of 2017, although the full year cannot be compared directly.
+
+### 7. Weekday and Seasonal Patterns
+
+I also explored whether sales results changed depending on the day of the week or the month.
+
+**Weekday analysis:**
+
+- Friday had the highest total profit — 79.2M.
+- Thursday had the lowest — 64.3M.
+- However, the number of orders across weekdays did not differ significantly (chi-square p = 0.31).
+
+Therefore, the observed differences in weekday profit may simply be random variation.
+
+**Seasonality analysis:**
+
+No clear seasonal pattern was found across the business as a whole.
+
+Some individual categories showed possible monthly peaks:
+
+- Fruits — March and October.
+- Meat — November and December.
+
+However, these patterns are not strong enough to confirm regular seasonality.
 
 ## Business Recommendations
 
-1. **Promote High-Margin Products:** Focus more marketing on high-margin categories like **Clothes** (`67.2%` margin) and **Cosmetics** instead of pushing only low-margin items.
-2. **Review Prices and Costs for High-Volume Goods:** Check pricing and supplier costs for **Office Supplies** and **Meat**—because their sales volume is huge, even a small improvement will bring a lot of extra profit.
-3. **Fix High-Priority Shipping:** Find out why urgent orders take the same `~24.8 days` to ship as regular ones ($p = 0.25$) and improve how priority orders are handled.
-4. **Speed Up Shipping in Slow Regions:** Check logistics processes in **Eastern Europe** and **Western Asia**—especially in **Hungary**, **Georgia**, **Austria**, and **Slovakia**—to reduce shipping delays.
-5. **Avoid Relying on One Category:** Balance sales across different product types, since past profit drops (in 2013 and 2016) happened when a single category performed poorly.
-6. **Keep Investing in Both Channels:** Support both Online and Offline sales equally, as both channels perform strongly and bring nearly half of total profit each.
-7. **Fix Missing Country Codes:** Update the order system so `Country Code` is always recorded, giving clear reporting on the `103M` currently marked as `Unknown`.
+Based on the findings, several areas could be worth further investigation:
 
----
+1. **Focus on profitable categories.** Explore opportunities to grow Clothes and Cosmetics, as they show strong profitability.
 
-## Limitations
+2. **Review pricing and costs.** Office Supplies and Meat generate large revenue but have relatively low profit margins. Even small improvements could have a significant financial impact.
 
-- **Shipping vs. Delivery:** `Shipping Days` shows only the time from order placement to dispatch, not final delivery to the customer.
+3. **Improve shipping processes.** Investigate longer shipping times in Eastern Europe and Western Asia, especially in Hungary, Georgia, Austria, and Slovakia.
+
+4. **Review high-priority order handling.** Since priority orders do not receive a clear shipping advantage, the current process may need improvement.
+
+5. **Reduce dependence on individual categories.** Major profit declines in 2013 and 2016 were strongly connected to the performance of specific product categories.
+
+6. **Maintain both sales channels.** Online and Offline channels deliver similar results, so both remain important to the business.
+
+7. **Improve data quality.** Investigate why some orders have missing country codes to make geographic reporting more reliable.
+
+## Project Limitations
+
+A few limitations should be considered when interpreting the results:
+
+- Shipping time measures the period between order placement and shipment, not the actual delivery to the customer.
+- Country-level shipping averages are based on relatively small samples of 18–30 orders.
+- The analysis identifies relationships and patterns but does not establish cause-and-effect connections.
+- The 2017 data covers only part of the year, so annual comparisons should be treated carefully.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- SciPy
+- Google Colab
+
+## Skills and Techniques
+
+This project demonstrates practical experience with:
+
+- Exploratory Data Analysis (EDA)
+- Data cleaning and validation
+- Missing value treatment
+- Duplicate detection and data standardization
+- Merging multiple datasets
+- Feature engineering
+- Business KPI calculation
+- Data aggregation and segmentation
+- Statistical analysis and hypothesis testing
+- ANOVA and Kruskal-Wallis tests
+- Pearson correlation
+- Chi-square test
+- Time-based analysis
+- Data visualization
+- Business insights and recommendations
+
+## Final Summary
+
+This analysis helped identify the main factors behind the company's sales and profitability.
+
+The results show that high revenue does not always lead to high profit, both sales channels have similar performance, and geographic differences affect shipping times.
+
+The analysis also highlighted several opportunities to improve profitability, shipping operations, and data quality.
+
+Overall, the project demonstrates how Python and statistical methods can be used to turn raw sales data into useful business insights.
+
