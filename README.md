@@ -209,14 +209,6 @@ Based on the findings, several areas could be worth further investigation:
 
 7. **Improve data quality.** Investigate why some orders have missing country codes to make geographic reporting more reliable.
 
-## Project Limitations
-
-A few limitations should be considered when interpreting the results:
-
-- Shipping time measures the period between order placement and shipment, not the actual delivery to the customer.
-- Country-level shipping averages are based on relatively small samples of 18–30 orders.
-- The analysis identifies relationships and patterns but does not establish cause-and-effect connections.
-- The 2017 data covers only part of the year, so annual comparisons should be treated carefully.
 
 ## Technologies Used
 
