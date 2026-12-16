@@ -38,11 +38,6 @@ The analysis is based on three CSV files:
 | `products.csv` | Information about 12 product categories |
 | `countries.csv` | Data on 249 countries, including regions and sub-regions |
 
-The datasets were connected using two keys:
-
-- `Product ID` → `products.id`
-- `Country Code` → `countries.alpha-3`
-
 The original dataset does not contain currency information, so all financial results are presented in conventional monetary units.
 
 ## Data Preparation and Cleaning
